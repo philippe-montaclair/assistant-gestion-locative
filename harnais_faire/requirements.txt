@@ -1,0 +1,5 @@
+# Dépendances des harnais agentiques locaux
+# Dans ton env conda ia_projects :  pip install -r requirements.txt
+
+ollama>=0.4.0   # pour harnais_ollama.py
+openai>=1.0.0   # pour harnais_lmstudio.py (API compatible OpenAI de LM Studio)

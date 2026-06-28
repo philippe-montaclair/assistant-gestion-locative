@@ -1,0 +1,5 @@
+chromadb>=0.4.0
+sentence-transformers>=3.0.0
+requests>=2.31.0
+# Pour la brique "faire" (harnais agentique) :
+ollama>=0.3.0

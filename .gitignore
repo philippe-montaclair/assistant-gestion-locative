@@ -1,0 +1,23 @@
+# Base vectorielle et index générés
+chroma_db/
+corpus_droit_locatif/chunks/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sauvegardes de session
+*.bak
+*.bak_*
+
+# OS
+.DS_Store
+
+# Données privées (ne jamais publier)
+IDENTITE_PRIVEE.md
+*_prive.md
+
+# Bac à sable de test du harnais
+harnais_faire/_bac_a_sable_harnais/

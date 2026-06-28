@@ -1,0 +1,9 @@
+{
+  "id": "_exemple_format",
+  "titre": "Exemple de format (à supprimer)",
+  "type_doc": "autre",
+  "source": "Legifrance",
+  "annee": "2026",
+  "url": "https://exemple.invalide",
+  "texte": "Ceci est un texte d'exemple pour vérifier le format du convertisseur.\nIl ne contient aucune disposition juridique réelle.\n\nDeuxième alinéa de l'exemple, pour tester le découpage par paragraphe."
+}

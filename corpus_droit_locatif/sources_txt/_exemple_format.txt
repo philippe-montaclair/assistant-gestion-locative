@@ -1,0 +1,4 @@
+Ceci est un texte d'exemple pour vérifier le format du convertisseur.
+Il ne contient aucune disposition juridique réelle.
+
+Deuxième alinéa de l'exemple, pour tester le découpage par paragraphe.
