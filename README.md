@@ -6,6 +6,8 @@ L'assistant **ne récite pas la loi de mémoire**. Il va la **chercher** dans un
 
 ---
 
+> **Prototype métier, conservé comme trace de méthode.** C'est le second des deux RAG de domaine réglés à la main (le premier : [rag-droit-travail](https://github.com/philippe-montaclair/rag-droit-travail)). Le moteur généralisé qui en est issu — profils assemblables, chaîne de mesure intégrée — est [**createur-rag**](https://github.com/philippe-montaclair/createur-rag). Ce dépôt n'est plus développé : il montre comment les réglages ont été trouvés, et pourquoi ils ne se transposent pas.
+
 ## La démarche : régler le RAG *pour le métier*
 
 Un système de questions-réponses sur documents (un « RAG ») n'est pas un produit générique qu'on installe tel quel. Sa qualité dépend d'une série de **réglages** — comment on découpe les textes, quel modèle on utilise pour la recherche, comment on reclasse les résultats — et **le bon réglage dépend des documents du métier visé**.
@@ -26,9 +28,42 @@ Mesure sur un jeu de **22 questions** de droit locatif ; pour chacune on vérifi
 
 Le reranking ne change pas le *recall* (il ne réordonne que ce qui est déjà dans le panier) mais améliore nettement le **classement** : c'est le levier décisif sur ce corpus.
 
+### Une vraie trace de recherche, telle qu'enregistrée
+
+Trois questions de la campagne du 19/06/2026 (`eval/resultats/eval_rerank_2026-06-19.md`), avant et après reranking. Le « rang » est la position du passage-cible — l'alinéa qui contient réellement la réponse, désigné à la main avant la mesure.
+
+```
+Q2  « Pour quels motifs le bailleur peut-il donner congé à l'échéance
+     du bail ? »
+     rang de l'alinéa-or   5  →  1        proximité bi-encodeur 0,70
+                                          score cross-encodeur  0,96
+
+Q4  « Que doit indiquer la lettre de congé pour reprise ? »
+     rang de l'alinéa-or   3  →  1        proximité bi-encodeur 0,44
+                                          score cross-encodeur  1,00
+
+Q20 « À partir de quand et jusqu'à quand court la trêve hivernale
+     des expulsions ? »
+     rang de l'alinéa-or   2  →  3        proximité bi-encodeur 0,40
+                                          score cross-encodeur  0,09
+                                          ↑ le reranking dégrade ce cas
+
+Q22 « Quels délais le juge peut-il accorder à l'occupant dont
+     l'expulsion est ordonnée ? »
+     alinéa-or  ABSENT du panier  →  ABSENT
+     ↑ aucun reclassement ne rattrape un passage qui n'a pas été trouvé :
+       le reranking ne change pas le recall, seulement l'ordre.
+```
+
+Bilan sur les 22 questions : alinéa-or en rang 1, **10/22 → 17/22** ; rang moyen **2,14 → 1,43**. Q20 et Q22 figurent dans le tableau complet au même titre que les autres — un réglage qui améliore l'ensemble dégrade toujours quelques cas, et les cacher rendrait le chiffre global invérifiable.
+
+**Ce que ces chiffres ne disent pas.** 22 questions, c'est un échantillon petit : un écart d'une ou deux questions n'est pas un résultat. C'est pourquoi le passage de 21/22 à 20/22 sur la recherche hybride est traité ici comme *aucun gain démontré*, et non comme une dégradation prouvée. Les alinéas-or ont par ailleurs été désignés par la même personne qui a réglé le découpage : une validation par un juriste tiers reste à faire.
+
 ### Pourquoi « métier par métier », et pas un réglage universel
 
 Le même travail a été mené sur un autre métier — le **droit du travail** ([`rag-droit-travail`](https://github.com/philippe-montaclair/rag-droit-travail)). Les réglages gagnants n'y sont **pas les mêmes** : sur le droit du travail, la reformulation de requête (HyDE) et un embedding plus lourd (e5-large) apportaient un gain ; ici, sur le droit locatif, **c'est le reranking qui paie, et l'hybride qui nuit**.
+
+Une troisième mesure, plus tardive, va dans le même sens et contredit celle-ci en apparence : sur le corpus d'exemple de [`createur-rag`](https://github.com/philippe-montaclair/createur-rag) — sept notices d'atelier, soit quatorze passages — **le reranking n'apporte rien** au-delà du bruit et coûte une à quatre secondes par question. Ce n'est pas une contradiction : un corpus de quatorze passages ne pose pas le problème que le reranking résout, puisqu'il n'y a presque rien à écarter. C'est la même leçon vue de l'autre bout — **un réglage n'est bon que sur le corpus où il a été mesuré**, et « le reranking marche » n'est pas une affirmation qui a un sens hors contexte.
 
 C'est précisément la démonstration : **on ne copie pas les réglages d'un métier à l'autre, on les re-mesure.** Le revert de l'hybride n'est pas un échec — c'est la preuve que l'adaptation au métier se fait sur des chiffres, pas sur des recettes.
 
