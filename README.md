@@ -8,6 +8,16 @@ L'assistant **ne récite pas la loi de mémoire**. Il va la **chercher** dans un
 
 > **Prototype métier, conservé comme trace de méthode.** C'est le second des deux RAG de domaine réglés à la main (le premier : [rag-droit-travail](https://github.com/philippe-montaclair/rag-droit-travail)). Le moteur généralisé qui en est issu — profils assemblables, chaîne de mesure intégrée — est [**createur-rag**](https://github.com/philippe-montaclair/createur-rag). Ce dépôt n'est plus développé : il montre comment les réglages ont été trouvés, et pourquoi ils ne se transposent pas.
 
+**En une minute**
+
+| | |
+|---|---|
+| **Ce que c'est** | Un RAG de droit locatif français en IA locale, avec gabarits de courriers et un harnais à outils sous validation humaine. |
+| **Pour qui** | Gestionnaires locatifs, petites agences, bailleurs — et, comme dépôt, quiconque veut voir comment un RAG se règle sur un métier. |
+| **État** | **Prototype métier, plus développé.** Le moteur généralisé est [`createur-rag`](https://github.com/philippe-montaclair/createur-rag). |
+| **Ce qui est mesuré** | 22 questions de droit locatif, rang du passage-cible avant/après chaque réglage. Reranking adopté (10/22 → 17/22 en rang 1), recherche hybride reverté (aucun gain démontré). |
+| **Ce que ça ne fait pas** | **Aucune valeur juridique.** Les passages-cibles ont été désignés par l'auteur, pas par un juriste tiers ; cette validation reste à faire. |
+
 ## La démarche : régler le RAG *pour le métier*
 
 Un système de questions-réponses sur documents (un « RAG ») n'est pas un produit générique qu'on installe tel quel. Sa qualité dépend d'une série de **réglages** — comment on découpe les textes, quel modèle on utilise pour la recherche, comment on reclasse les résultats — et **le bon réglage dépend des documents du métier visé**.
